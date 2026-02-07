@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pooja ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  background:linear-gradient(160deg,#ff4d6d,#ff758c,#ffc371);
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+.center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* ---------- MUSIC ---------- */
+audio{display:none}
+
+/* ---------- SCREEN 1 ---------- */
+#typing{
+  font-size:1.9rem;
+  font-weight:700;
+  max-width:600px;
+  color:#111;
+}
+
+.btn{
+  margin-top:28px;
+  padding:14px 40px;
+  border:none;
+  border-radius:40px;
+  background:#111;
+  color:#fff;
+  font-size:1.05rem;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* ---------- SCREEN 2 ---------- */
+#screen2,#screen3{display:none}
+
+.card{
+  background:rgba(255,255,255,.96);
+  padding:36px;
+  border-radius:26px;
+  max-width:560px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.card p{
+  font-size:1.15rem;
+  font-weight:700;
+  line-height:1.75;
+  color:#111;
+}
+
+.actions{
+  margin-top:32px;
+  display:flex;
+  gap:22px;
+  justify-content:center;
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff2f6f,#ff004f);
+}
+.no{
+  background:#333;
+}
+
+/* ---------- HEARTS (SOFT) ---------- */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:18px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+  opacity:.6;
+}
+@keyframes float{
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* ---------- LAST SCREEN PREMIUM ---------- */
+#screen3{
+  background:radial-gradient(circle at center,rgba(255,255,255,.15),rgba(0,0,0,.25));
+}
+
+.final-box{
+  position:relative;
+  padding:40px 30px;
+  border-radius:30px;
+  background:rgba(0,0,0,.25);
+  backdrop-filter:blur(6px);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+/* Heart ring */
+.heart-ring{
+  position:absolute;
+  inset:-40px;
+  border-radius:50%;
+  border:2px dashed rgba(255,255,255,.35);
+  animation:spin 18s linear infinite;
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.big-heart{
+  font-size:48px;
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+.final-text{
+  margin-top:18px;
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  font-weight:700;
+  color:#fff;
+  opacity:0;
+  animation:fadeUp 1.6s ease forwards;
+}
+
+.final-sub{
+  margin-top:12px;
+  font-size:1.15rem;
+  font-weight:500;
+  color:#ffd6e8;
+  opacity:0;
+  animation:fadeUp 1.6s ease forwards;
+  animation-delay:.6s;
+}
+
+.final-from{
+  margin-top:18px;
+  font-size:1rem;
+  opacity:0;
+  color:#fff;
+  animation:fadeUp 1.6s ease forwards;
+  animation-delay:1s;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- SCREEN 1 -->
+<div class="center" id="screen1">
+  <div id="typing"></div>
+  <button class="btn" onclick="goNext()">सांग</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="center" id="screen2">
+  <div class="card">
+    <p>
+      पूजा,<br><br>
+      आपण already एकत्र आहोत,
+      हे वेगळं सांगायची गरज नाही.<br><br>
+
+      पण मला तुला हे सांगायचं आहे
+      की मला तू खूप आवडतेस.
+      <br><br>
+
+      मी तुझ्यावर prem करतो.
+      Simple आहे, पण खरं आहे.<br><br>
+
+      म्हणून विचारतोय —
+      तू माझ्याच सोबत
+      future मध्येही राहशील का?
+    </p>
+
+    <div class="actions">
+      <button class="btn yes" onclick="yesClick()">I love you ❤️</button>
+      <button class="btn no" id="noBtn">नाही 🙈</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="center" id="screen3">
+  <div class="final-box">
+    <div class="heart-ring"></div>
+    <div class="big-heart">❤️</div>
+
+    <div class="final-text">Love you</div>
+    <div class="final-sub">Happy Propose Day</div>
+    <div class="final-from">– करण</div>
+  </div>
+</div>
+
+<script>
+/* typing */
+const text="एक गोष्ट सांगू का?\nजरा serious आहे.";
+let i=0;
+const t=document.getElementById("typing");
+(function type(){
+  if(i<text.length){
+    t.innerHTML+=text[i]==="\n"?"<br>":text[i];
+    i++; setTimeout(type,70);
+  }
+})();
+
+/* start music */
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+/* hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=14+Math.random()*18+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},420);
+
+/* navigation */
+function goNext(){
+  screen1.style.display="none";
+  screen2.style.display="flex";
+}
+
+/* YES */
+function yesClick(){
+  screen2.style.display="none";
+  screen3.style.display="flex";
+}
+
+/* NO runaway */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*70+"%";
+  noBtn.style.top=Math.random()*70+"%";
+});
+</script>
+
+</body>
+</html>
